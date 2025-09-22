@@ -46,6 +46,12 @@ class UserController extends AbstractController
         $em->persist($user);
         $em->flush();
 
-        return $this->json(['message' => 'User created', 'id' => $user->getId()]);
+        $response = $this->json(
+            ['message' => 'User created', 'id' => $user->getId()],
+            201
+        );
+        $response->headers->set('Location', '/users/' . $user->getId());
+
+        return $response;
     }
 }

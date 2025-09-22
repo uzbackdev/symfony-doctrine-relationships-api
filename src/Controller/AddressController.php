@@ -39,6 +39,12 @@ class AddressController extends AbstractController
         $em->persist($address);
         $em->flush();
 
-        return $this->json(['message' => 'Address created', 'id' => $address->getId()]);
+        $response = $this->json(
+            ['message' => 'Address created', 'id' => $address->getId()],
+            201
+        );
+        $response->headers->set('Location', '/addresses/' . $address->getId());
+
+        return $response;
     }
 }
