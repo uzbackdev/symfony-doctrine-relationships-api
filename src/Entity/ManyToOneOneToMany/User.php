@@ -1,7 +1,9 @@
 <?php
-namespace App\Entity;
 
-use App\Repository\UserRepository;
+namespace App\Entity\ManyToOneOneToMany;
+
+use App\Entity\ManyToOneOneToMany;
+use App\Repository\ManyToOneOneToMany\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
@@ -16,9 +18,9 @@ class User
     private string $name;
 
 
-    #[ORM\ManyToOne(targetEntity: Address::class, inversedBy: 'users')]
+    #[ORM\ManyToOne(targetEntity: ManyToOneOneToMany\Address::class, inversedBy: 'users')]
     #[ORM\JoinColumn(name: "address_id", referencedColumnName: "id", nullable: true)]
-    private ?Address $address = null;
+    private ?ManyToOneOneToMany\Address $address = null;
 
     public function getId(): ?int
     {
@@ -36,12 +38,12 @@ class User
         return $this;
     }
 
-    public function getAddress(): ?Address
+    public function getAddress(): ?ManyToOneOneToMany\Address
     {
         return $this->address;
     }
 
-    public function setAddress(?Address $address): self
+    public function setAddress(?ManyToOneOneToMany\Address $address): self
     {
         $this->address = $address;
         return $this;

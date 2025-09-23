@@ -1,7 +1,8 @@
 <?php
-namespace App\Entity;
 
-use App\Repository\AddressRepository;
+namespace App\Entity\ManyToOneOneToMany;
+
+use App\Repository\ManyToOneOneToMany\AddressRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
