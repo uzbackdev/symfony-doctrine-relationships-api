@@ -11,10 +11,16 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/addresses')]
 class AddressController extends AbstractController
 {
-    #[Route('', methods: ['GET'])]
-    public function index(EntityManagerInterface $em): JsonResponse
+    private EntityManagerInterface $em;
+
+    public function __construct(EntityManagerInterface $em)
     {
-        $addresses = $em->getRepository(Address::class)->findAll();
+        $this->em = $em;
+    }
+    #[Route('', methods: ['GET'])]
+    public function index(): JsonResponse
+    {
+        $addresses = $this->em->getRepository(Address::class)->findAll();
 
         $data = array_map(function(Address $address) {
             return [
@@ -28,7 +34,7 @@ class AddressController extends AbstractController
     }
 
     #[Route('', methods: ['POST'])]
-    public function create(Request $request, EntityManagerInterface $em): JsonResponse
+    public function create(Request $request): JsonResponse
     {
         $body = json_decode($request->getContent(), true);
 
@@ -36,9 +42,8 @@ class AddressController extends AbstractController
         $address->setStreet($body['street']);
         $address->setCity($body['city']);
 
-        $em->persist($address);
-        $em->flush();
-
+        $this->em->persist($address);
+        $this->em->flush();
         $response = $this->json(
             ['message' => 'Address created', 'id' => $address->getId()],
             201

@@ -12,10 +12,20 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/users')]
 class UserController extends AbstractController
 {
-    #[Route('', methods: ['GET'])]
-    public function index(EntityManagerInterface $em): JsonResponse
+    private EntityManagerInterface $em;
+
+    /**
+     * @param EntityManagerInterface $em
+     */
+    public function __construct(EntityManagerInterface $em)
     {
-        $users = $em->getRepository(User::class)->findAll();
+        $this->em = $em;
+    }
+
+    #[Route('', methods: ['GET'])]
+    public function index(): JsonResponse
+    {
+        $users = $this->em->getRepository(User::class)->findAll();
 
         $data = array_map(function(User $user) {
             return [
@@ -29,7 +39,7 @@ class UserController extends AbstractController
     }
 
     #[Route('', methods: ['POST'])]
-    public function create(Request $request, EntityManagerInterface $em): JsonResponse
+    public function create(Request $request): JsonResponse
     {
         $body = json_decode($request->getContent(), true);
 
@@ -37,14 +47,14 @@ class UserController extends AbstractController
         $user->setName($body['name']);
 
         if (isset($body['address_id'])) {
-            $address = $em->getRepository(Address::class)->find($body['address_id']);
+            $address = $this->em->getRepository(Address::class)->find($body['address_id']);
             if ($address) {
                 $user->setAddress($address);
             }
         }
 
-        $em->persist($user);
-        $em->flush();
+        $this->em->persist($user);
+        $this->em->flush();
 
         $response = $this->json(
             ['message' => 'User created', 'id' => $user->getId()],
