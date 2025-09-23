@@ -1,9 +1,11 @@
 <?php
-namespace App\Repository;
+namespace App\Repository\ManyToOneOneToMany;
 
-use App\Entity\Address;
+
+use App\Entity\ManyToOneOneToMany\Address;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+
 
 class AddressRepository extends ServiceEntityRepository
 {

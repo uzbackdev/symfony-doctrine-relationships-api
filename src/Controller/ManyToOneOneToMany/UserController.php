@@ -1,8 +1,8 @@
 <?php
-namespace App\Controller;
+namespace App\Controller\ManyToOneOneToMany;
 
-use App\Entity\User;
-use App\Entity\Address;
+use App\Entity\ManyToOneOneToMany\Address;
+use App\Entity\ManyToOneOneToMany\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
